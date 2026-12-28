@@ -33,6 +33,33 @@ export interface PayeInput {
   contributesNhf: boolean;
 }
 
+/**
+ * WHT calculator (stretch feature). Categories follow Kuvra's own
+ * guide ("Understanding Withholding Tax"): professional/consultancy/
+ * management fees, rent and dividends are commonly withheld at 10%;
+ * construction and supply of goods attract lower rates under the
+ * schedule revised by the 2024 regulations, so those use the custom
+ * rate field rather than a hard-coded guess.
+ */
+export interface WhtCategory {
+  id: string;
+  label: string;
+  rate: number | null; // null = custom, user-entered
+}
+
+export const WHT_CATEGORIES: WhtCategory[] = [
+  { id: "professional", label: "Professional / consultancy / management fees (10%)", rate: 10 },
+  { id: "rent", label: "Rent (10%)", rate: 10 },
+  { id: "dividends", label: "Dividends (10%)", rate: 10 },
+  { id: "interest-royalties", label: "Interest & royalties (10%)", rate: 10 },
+  { id: "custom", label: "Custom rate (e.g. construction / supply of goods)", rate: null },
+];
+
+export function calculateWht(gross: number, ratePercent: number) {
+  const tax = gross * (ratePercent / 100);
+  return { gross, tax, net: gross - tax };
+}
+
 export function calculatePaye(input: PayeInput) {
   const monthlyGross = input.basic + input.housing + input.transport + input.other;
   // Pension: 8% of (basic + housing + transport). NHF: 2.5% of basic.

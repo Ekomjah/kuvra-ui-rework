@@ -31,7 +31,8 @@ npm run dev       # development
 
 ## Verified results
 
-- **Tests:** 26/26 pass (`npm test`).
+- **Tests:** 29/29 pass (`npm test`), including the WHT calculator's
+  worked-example and bad-input cases.
 - **Build:** `next build` passes; 30 routes prerendered; First Load JS ≈ 91–99 KB per page.
 - **CSS payload:** the single generated stylesheet is **15,475 bytes** vs the live
   marketing site's **2,090,749-byte** decoded CSS bundle (≈135× smaller).
